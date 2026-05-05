@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingestion Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header>
+      <h1>Ingestion Agent</h1>
+      <p>Upload files to ingest them through the pipeline — Inject → Clean → Normalize → Chunk → Enrich → Embed → Store</p>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn tab-active" data-tab="ingest">Ingest</button>
+      <button class="tab-btn" data-tab="chat">Chat</button>
+    </div>
+
+    <!-- ── Ingest Tab ─────────────────────────────────────────────────────── -->
+    <div id="tab-ingest" class="tab-panel">
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="drop-zone">
+        <input
+          type="file"
+          id="file-input"
+          multiple
+          accept=".pdf,.docx,.doc,.md,.markdown,.html,.htm,.txt,.rst,.csv,
+                  .py,.ts,.tsx,.js,.jsx,.java,.go,.rs,.cpp,.c,.cs,.rb,.php,
+                  .swift,.kt,.scala,.sh,.yaml,.yml,.json,.xml,.toml"
+        />
+        <div class="drop-icon">📂</div>
+        <h2>Drop files here</h2>
+        <p>or click to browse from your computer</p>
+        <span class="btn-browse">Choose Files</span>
+      </div>
+
+      <!-- Supported formats -->
+      <div class="formats">
+        <span class="fmt-tag">.pdf</span>
+        <span class="fmt-tag">.docx</span>
+        <span class="fmt-tag">.md</span>
+        <span class="fmt-tag">.html</span>
+        <span class="fmt-tag">.txt</span>
+        <span class="fmt-tag">.rst</span>
+        <span class="fmt-tag">.csv</span>
+        <span class="fmt-tag">.py</span>
+        <span class="fmt-tag">.ts</span>
+        <span class="fmt-tag">.js</span>
+        <span class="fmt-tag">.java</span>
+        <span class="fmt-tag">.go</span>
+        <span class="fmt-tag">.rs</span>
+        <span class="fmt-tag">.cpp</span>
+        <span class="fmt-tag">.c</span>
+        <span class="fmt-tag">.cs</span>
+        <span class="fmt-tag">.rb</span>
+        <span class="fmt-tag">.php</span>
+        <span class="fmt-tag">.swift</span>
+        <span class="fmt-tag">.kt</span>
+        <span class="fmt-tag">.scala</span>
+        <span class="fmt-tag">.sh</span>
+        <span class="fmt-tag">.yaml</span>
+        <span class="fmt-tag">.json</span>
+        <span class="fmt-tag">.xml</span>
+        <span class="fmt-tag">.toml</span>
+      </div>
+
+      <!-- Results -->
+      <div id="results-section">
+        <div class="results-header">
+          <h3>Ingestion Jobs</h3>
+          <button id="btn-clear">Clear</button>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <p>No jobs yet. Drop some files above to get started.</p>
+        </div>
+
+        <table id="jobs-table">
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Status</th>
+              <th>Document ID</th>
+              <th>Chunks</th>
+              <th>Duration / Stages</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-tbody"></tbody>
+        </table>
+      </div>
+
+    </div><!-- /tab-ingest -->
+
+    <!-- ── Chat Tab ───────────────────────────────────────────────────────── -->
+    <div id="tab-chat" class="tab-panel" style="display:none">
+
+      <div class="chat-layout">
+
+        <!-- Message list -->
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-welcome">
+            <div class="chat-welcome-icon">💬</div>
+            <h3>Ask about your documents</h3>
+            <p>Upload and ingest files first, then ask questions here.<br/>
+               Powered by LlamaIndex Workflow — HyDE · hybrid retrieval · RRF · LLM reranking.</p>
+          </div>
+        </div>
+
+        <!-- Citations panel -->
+        <div class="chat-citations" id="chat-citations" style="display:none">
+          <div class="citations-header">
+            <span>Sources</span>
+            <button class="citations-close" id="citations-close">✕</button>
+          </div>
+          <ul id="citations-list" class="citations-list"></ul>
+        </div>
+
+        <!-- Input area -->
+        <div class="chat-input-area">
+          <div class="chat-toolbar">
+            <label for="chat-top-k">Top-K</label>
+            <input id="chat-top-k" type="number" value="20" min="1" max="100" />
+            <label for="chat-filter-type">Filter type</label>
+            <input id="chat-filter-type" type="text" placeholder="pdf, md, code…" />
+            <button id="chat-clear-btn" title="Clear conversation">Clear</button>
+          </div>
+          <div class="chat-input-row">
+            <textarea
+              id="chat-input"
+              rows="2"
+              placeholder="Ask a question about your ingested documents…"
+            ></textarea>
+            <button id="chat-send-btn" disabled>Send</button>
+          </div>
+        </div>
+
+      </div><!-- /chat-layout -->
+    </div><!-- /tab-chat -->
+
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
